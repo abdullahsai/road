@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير زيارة صيانة الطرق</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="bg-light">
+<div class="container py-4 py-md-5 visit-page">
+    <form id="visitReportForm" class="visit-form mb-4">
+        <div class="visit-header-grid mb-4">
+            <div class="visit-header-field">
+                <input id="contractor" name="contractor" class="form-control" type="text" placeholder="اسم المقاول">
+            </div>
+            <div class="visit-header-field">
+                <input id="projectName" name="projectName" class="form-control" type="text" required placeholder="اسم المشروع">
+            </div>
+            <div class="visit-header-field">
+                <input id="visitDate" name="visitDate" class="form-control" type="date" required>
+            </div>
+        </div>
+
+        <section class="visit-block visit-group-card mb-4">
+            <div class="visit-inline-header mb-3">
+                <div class="visit-section-title mb-0">الحضور</div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-12 col-md-6">
+                    <input id="attendeeNameInput" class="form-control" type="text" placeholder="الاسم">
+                </div>
+                <div class="col-12 col-md-6">
+                    <input id="attendeeJobInput" class="form-control" type="text" placeholder="المسمى الوظيفي">
+                </div>
+                <div class="col-12">
+                    <div class="visit-inline-action">
+                        <button id="addAttendeeBtn" class="btn btn-outline-primary" type="button">إضافة</button>
+                    </div>
+                </div>
+            </div>
+            <div id="attendeesList" class="visit-attendee-list"></div>
+        </section>
+
+        <section class="visit-block mb-4">
+            <div id="siteChecksList" class="visit-card-list"></div>
+        </section>
+
+        <section class="visit-block visit-group-card mb-4">
+            <div class="visit-inline-header mb-3">
+                <div class="visit-section-title mb-0">الأعمال المنفذة</div>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-12">
+                    <textarea id="workDescriptionInput" class="form-control" rows="2" placeholder="وصف أمر العمل"></textarea>
+                </div>
+                <div class="col-12 col-md-4">
+                    <label class="form-label visit-field-label" for="workOrderDateInput">تاريخ إصدار أمر العمل</label>
+                    <input id="workOrderDateInput" class="form-control" type="date">
+                </div>
+                <div class="col-12 col-md-4">
+                    <label class="form-label visit-field-label" for="workDurationInput">مدة تنفيذ أمر العمل</label>
+                    <input id="workDurationInput" class="form-control" type="text">
+                </div>
+                <div class="col-12 col-md-4">
+                    <label class="form-label visit-field-label" for="executionStatusInput">حالة التنفيذ</label>
+                    <select id="executionStatusInput" class="form-select">
+                        <option value="">اختر الحالة</option>
+                        <option value="جاري">جاري</option>
+                        <option value="منجز">منجز</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-4">
+                    <select id="qualityStatusInput" class="form-select">
+                        <option value="">جودة الأعمال</option>
+                        <option value="جيدة">جيدة</option>
+                        <option value="متوسط">متوسط</option>
+                        <option value="ضعيف">ضعيف</option>
+                    </select>
+                </div>
+                <div class="col-12"></div>
+                <div class="col-12">
+                    <textarea id="workNotesInput" class="form-control" rows="2" placeholder="الملاحظات"></textarea>
+                </div>
+                <div class="col-12">
+                    <div class="visit-inline-action">
+                        <button id="addWorkItemBtn" class="btn btn-outline-primary" type="button">إضافة</button>
+                    </div>
+                </div>
+            </div>
+            <div id="workItemsList" class="visit-work-list"></div>
+        </section>
+
+        <section class="visit-block mb-4">
+            <div class="row g-3">
+                <div class="col-12">
+                    <textarea id="generalNotes" class="form-control" rows="4" placeholder="الملاحظات والتوصيات"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <div class="visit-actions">
+            <div id="formStatus" class="visit-form-status" role="status" aria-live="polite" hidden>
+                <div class="visit-form-status__icon" aria-hidden="true"></div>
+                <div class="visit-form-status__content">
+                    <div id="formStatusMessage" class="visit-form-status__message"></div>
+                    <div id="formStatusMeta" class="visit-form-status__meta" hidden></div>
+                </div>
+            </div>
+            <div class="d-flex flex-column flex-md-row gap-2">
+                <button class="btn btn-primary px-4" type="submit">حفظ التقرير</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<template id="attendeeItemTemplate">
+    <article class="visit-attendee-item">
+        <div class="visit-attendee-copy">
+            <div class="visit-attendee-name" data-field="attendee_name"></div>
+            <div class="visit-attendee-job" data-field="job_title"></div>
+        </div>
+        <button class="btn btn-sm btn-outline-danger" type="button" data-action="remove">حذف</button>
+    </article>
+</template>
+
+<template id="siteCheckTemplate">
+    <article class="visit-card visit-check-item">
+        <div class="visit-check-row">
+            <div class="visit-check-title" data-role="label"></div>
+            <div class="visit-check-options" data-role="options">
+                <button class="btn visit-check-chip" type="button" data-value="yes">نعم</button>
+                <button class="btn visit-check-chip" type="button" data-value="no">لا</button>
+            </div>
+        </div>
+        <input type="hidden" data-field="result" value="">
+        <textarea class="form-control visit-check-notes" data-field="notes" rows="2" placeholder="الملاحظات"></textarea>
+    </article>
+</template>
+
+<template id="workItemSummaryTemplate">
+    <article class="visit-work-item">
+        <div class="visit-work-copy">
+            <div class="visit-work-title" data-field="work_description"></div>
+            <div class="visit-work-meta">
+                <span data-field="work_order_date"></span>
+                <span data-field="work_duration"></span>
+            </div>
+            <div class="visit-work-meta">
+                <span data-field="execution_status"></span>
+                <span data-field="quality_status"></span>
+            </div>
+            <div class="visit-work-notes" data-field="notes"></div>
+        </div>
+        <button class="btn btn-sm btn-outline-danger" type="button" data-action="remove">حذف</button>
+    </article>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="/visit-report-pdf.js"></script>
+<script src="/visit-report.js"></script>
+<script src="/nav-shell.js"></script>
+</body>
+</html>
