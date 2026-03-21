@@ -262,26 +262,18 @@ textarea.is-invalid {
     min-width: 0;
 }
 
-.visit-date-field {
-    position: relative;
+.visit-date-mobile-card {
+    background: #fff;
+    border: 1px solid #dbe4ea;
+    border-radius: 18px;
+    padding: 1rem;
 }
 
-.visit-date-helper {
-    position: absolute;
-    top: 50%;
-    left: 1rem;
-    transform: translateY(-50%);
-    color: #7a8d95;
-    direction: ltr;
-    font-size: 1rem;
-    line-height: 1;
-    pointer-events: none;
-    transition: opacity 0.15s ease;
-}
-
-.visit-date-field input:focus + .visit-date-helper,
-.visit-date-field input:valid + .visit-date-helper {
-    opacity: 0;
+.visit-date-mobile-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #173a43;
+    margin-bottom: 0.75rem;
 }
 
 .visit-actions {
@@ -383,6 +375,13 @@ textarea.is-invalid {
 @media (min-width: 768px) {
     .visit-header-grid {
         grid-template-columns: 38fr 38fr 24fr;
+    }
+
+    .visit-date-mobile-card {
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
     }
 }
 
